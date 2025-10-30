@@ -1,0 +1,28 @@
+name: Build Hello C Program
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  build:
+    name: Compile hello.c
+    runs-on: ubuntu-latest
+
+    # Use a Docker image (similar to GitLab's `image:` directive)
+    container:
+      image: gcc:latest  # GCC compiler image from Docker Hub
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile hello.c
+        run: |
+          echo "Compiling hello.c..."
+          gcc -o hello hello.c
+
+      - name: Run the program
+        run: ./hello
